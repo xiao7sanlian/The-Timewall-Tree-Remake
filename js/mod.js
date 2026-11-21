@@ -16,8 +16,8 @@ document.title='The Timewall Tree Remake'
 // Set your version in num and name
 let VERSION = {
 	num: "3.0",
-	name: "Gem Assignment 2",
-	beta:'4',
+	name: "2nd Rebirth Dimension",
+	beta:'5',
 	pre:'',
 }
 
@@ -272,6 +272,14 @@ let changelog = `<h1>Changelog:</h1><br>
 		- 更多的新闻消息，并给网页添加了图标<br>
 		- 在Li层级中增加了'重置神权升级时确认'选项<br>
 		- 终局: 3次重生 + 再次解锁重生<br><br>
+
+	<h4><text style='color: #4abd13'>v3.0 Beta 5 - 2nd Rebirth Dimension</text> 2026/11/21</h4><br>
+		- Added the 2nd Rebirth Dimension.<br>
+		- Rebirth Upgrade 'SIP' now has a new effect to prevent related CF upgrades from being locked.<br>
+		 
+		Chinese version:<br>
+		- 增加了第二重生维度<br>
+		- 重生升级'SIP'增加了一个新的效果以防止与其相关的CF升级无法解锁<br><br>
 	`
 
 let winText = `Congratulations! You have reached the end and beaten this game, but for now...`

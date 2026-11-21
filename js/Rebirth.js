@@ -112,6 +112,8 @@ addLayer("R", {
     },
     update(diff){
         player.R.rd1 = player.R.rd1.max(getBuyableAmount('R',11))
+        player.R.rd2 = player.R.rd2.max(getBuyableAmount('R',12))
+        player.R.rd1 = player.R.rd1.add(buyableEffect('R',12).times(diff))
         player.R.rPower = player.R.rPower.add(buyableEffect('R',11).times(diff))
     },
     passiveGeneration(){
@@ -150,6 +152,10 @@ addLayer("R", {
             title: "SIP",
             description() {a="Start every reset with 1e9 Infinity Points and your Infinity Points won't be less than 1e9."
                 if(options.Chinese) a='每次重置后保留1e9无限点数，你的无限点数不会低于1e9'
+                return a
+            },
+            tooltip(){a='CF upgrades that require 0 IPs to unlock will be unlocked automatically upon unlocking CF layer.'
+                if(options.Chinese) a='需要在0无限点数的条件下解锁的CF升级将在解锁CF层级时自动解锁'
                 return a
             },
             cost: new Decimal(1),
@@ -315,7 +321,7 @@ addLayer("R", {
                 text=text+'('+format(getBuyableAmount(this.layer, this.id))+')'
                 return text
             },
-            cost(x) { a= new Decimal(10).pow(x)
+            cost(x) { a= new Decimal(2).pow(x)
                     return a
             },
             mult() {a=n(2).pow(getBuyableAmount(this.layer,this.id)).times(tmp.R.allRDmult)
@@ -337,7 +343,40 @@ addLayer("R", {
             },
             buyMax() {
 					if (!this.canAfford()) return;
-					let tempBuy = player.R.points.max(0.1).log(10)
+					let tempBuy = player.R.points.max(0.5).log(2)
+					let target = tempBuy.plus(1).floor();
+					player[this.layer].buyables[this.id] = player[this.layer].buyables[this.id].max(target);
+			},
+        },
+        12: {
+            title(){text = '2nd Rebirth Dimension'
+                    if(options.Chinese) text='第二重生维度'
+                text=text+'('+format(getBuyableAmount(this.layer, this.id))+')'
+                return text
+            },
+            cost(x) { a= new Decimal(4).pow(x).times(2)
+                    return a
+            },
+            mult() {a=n(2).pow(getBuyableAmount(this.layer,this.id)).times(tmp.R.allRDmult)
+                return a
+            },
+            effect(x) {return player.R.rd2.times(this.mult())},
+            display() {a= "Amount: "+format(player.R.rd2)+'<br>Mult: x'+format(this.mult())
+            a=a+"<br>Cost: "+format(this.cost())+' Rebirth Points'
+            if(options.Chinese) {a= "数量: "+format(player.R.rd2)+'<br>倍率: x'+format(this.mult())
+            a=a+"<br>花费: "+format(this.cost())+' 重生点数'
+            }
+            return a },
+            unlocked() {return true},
+            canAfford() { return player.R.points.gte(this.cost())&&this.unlocked() },
+            buy() {
+                player.R.points = player.R.points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                player.R.rd2=player.R.rd2.add(1)
+            },
+            buyMax() {
+					if (!this.canAfford()) return;
+					let tempBuy = player.R.points.div(2).max(0.25).log(4)
 					let target = tempBuy.plus(1).floor();
 					player[this.layer].buyables[this.id] = player[this.layer].buyables[this.id].max(target);
 			},

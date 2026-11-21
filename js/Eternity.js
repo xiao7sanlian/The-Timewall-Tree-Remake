@@ -2626,7 +2626,7 @@ addLayer("cf", {
                 if(options.Chinese){a='在不获得任何无限点数的情况下达到1e20000点数'}
                 return a
             },
-            done() { return hasMilestone('cf',1)&&player.points.gte('1e20000')&&!player.I.total.gt(0) },
+            done() { return hasMilestone('cf',1)&&player.points.gte('1e20000')&&(!player.I.total.gt(0)||hasUpgrade('R',13)) },
             unlocked() {return hasMilestone('cf',1)},
         },
         3: {
@@ -2734,7 +2734,7 @@ addLayer("cf", {
                 if(options.Chinese){a='在任意一次重置10秒后，拥有至少1e18总计永恒点数，没有无限点数，至少一个点数生产器，并且保持点数大于1e50且小于1e500'}
                 return a
             },
-            done() { return hasMilestone('cf',1)&&player.E.total.gte(1e18)&&player.I.points.eq(0)&&getBuyableAmount('T',11).gte(1)&&player.points.gt(1e50)&&player.points.lt('1e500')&&player.T.resetTime>10 },
+            done() { return hasMilestone('cf',1)&&((player.E.total.gte(1e18)&&player.I.points.eq(0)&&getBuyableAmount('T',11).gte(1)&&player.points.gt(1e50)&&player.points.lt('1e500')&&player.T.resetTime>10)||hasUpgrade('R',13)) },
             unlocked() {return hasMilestone('cf',1)},
         },
         12: {
