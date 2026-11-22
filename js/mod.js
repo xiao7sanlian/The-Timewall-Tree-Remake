@@ -17,7 +17,7 @@ document.title='The Timewall Tree Remake'
 let VERSION = {
 	num: "3.0",
 	name: "2nd Rebirth Dimension",
-	beta:'5',
+	beta:'5.1',
 	pre:'',
 }
 
@@ -280,6 +280,12 @@ let changelog = `<h1>Changelog:</h1><br>
 		Chinese version:<br>
 		- 增加了第二重生维度<br>
 		- 重生升级'SIP'增加了一个新的效果以防止与其相关的CF升级无法解锁<br><br>
+
+	<h4><text style='color: #4abd13'>v3.0 Beta 5.1 - Major bug fix</text> 2026/11/22</h4><br>
+		- Fixed a bug that disabled point generation before Rebirth.<br>
+		 
+		Chinese version:<br>
+		- 修复了重生前无法自动获取点数的bug<br><br>
 	`
 
 let winText = `Congratulations! You have reached the end and beaten this game, but for now...`
@@ -294,7 +300,7 @@ function getStartPoints(){
 
 // Determines if it should show points/sec
 function canGenPoints(){
-	return !(player.points.lt('ee7')&&!hasAchievement('A',251))
+	return player.points.lt('ee7')||hasAchievement('A',251)
 	return true
 }
 
