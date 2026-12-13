@@ -16,8 +16,8 @@ document.title='The Timewall Tree Remake'
 // Set your version in num and name
 let VERSION = {
 	num: "3.0",
-	name: "2nd Rebirth Dimension",
-	beta:'5.1',
+	name: "Another Gem",
+	beta:'6',
 	pre:'',
 }
 
@@ -226,19 +226,19 @@ let changelog = `<h1>Changelog:</h1><br>
 		Chinese version:<br>
 		- 增加了一个新层级与一个新成就<br>
 		- 更多的新闻消息<br>
-		- 终局: 再次解锁重生<br><br>
+		- 终局: 再次解锁重生<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 2 - Rebirth Upgrade 1</text> 2026/9/5~2026/9/6</h4><br>
 		- Added a Rebirth Upgrade.<br>
 		- Added more news messages and some bug fixes.<br>
 		Chinese version:<br>
 		- 增加了一个重生升级<br>
-		- 更多的新闻消息和一些bug修复<br><br>
+		- 更多的新闻消息和一些bug修复<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 2.1 - Bug Fix 1</text> 2026/9/13</h4><br>
 		- Fixed Monika Point NaN bug.<br>
 		Chinese version:<br>
-		- 修复Monika点数导致NaN的bug<br><br>
+		- 修复Monika点数导致NaN的bug<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 3 - Gem Assignment</text> 2026/9/30~2026/10/2</h4><br>
 		- Added 3 Rebirth Upgrades. (1 in RU tab, 2 in AC tab)<br>
@@ -250,12 +250,12 @@ let changelog = `<h1>Changelog:</h1><br>
 		- 增加了3个重生升级（1个在重生升级标签页，2个在自动化中心标签页）<br>
 		- 增加了无限宝石与宝石分配<br>
 		- 更多的新闻消息<br>
-		- 终局: 2次重生 + 再次解锁重生<br><br>
+		- 终局: 2次重生 + 再次解锁重生<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 3.1 - File Support</text> 2026/10/6</h4><br>
 		- Added 'Export to file' and 'Import from file' options.<br>
 		Chinese version:<br>
-		- 增加了'导出到文件'和'从文件导入'选项<br><br>
+		- 增加了'导出到文件'和'从文件导入'选项<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 4 - Gem Assignment 2</text> 2026/10/24~2026/11/1</h4><br>
 		- Added 4 Rebirth Upgrades. (1 in RU tab, 3 in AC tab)<br>
@@ -263,7 +263,7 @@ let changelog = `<h1>Changelog:</h1><br>
 		- 'Export to file' now allows you to export your save to a file with a custom name and in a custom place.<br>
 		- Added more news messages, and added the icon.<br>
 		- Added 'Comfirm when resetting DvP Upgrade' option in Li layer.<br>
-		- Endgame: 3 Rebitrhs + Unlock Rebirth again.<br>
+		- Endgame: 3 Rebirths + Unlock Rebirth again.<br>
 		- Note: I haven't tested all contents of this version, and there may have some bugs.<br>
 		Chinese version:<br>
 		- 增加了4个重生升级（1个在重生升级标签页，3个在自动化中心标签页）<br>
@@ -271,21 +271,32 @@ let changelog = `<h1>Changelog:</h1><br>
 		- '导出到文件'现在允许你自定义文件名与保存位置<br>
 		- 更多的新闻消息，并给网页添加了图标<br>
 		- 在Li层级中增加了'重置神权升级时确认'选项<br>
-		- 终局: 3次重生 + 再次解锁重生<br><br>
+		- 终局: 3次重生 + 再次解锁重生<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 5 - 2nd Rebirth Dimension</text> 2026/11/21</h4><br>
 		- Added the 2nd Rebirth Dimension.<br>
 		- Rebirth Upgrade 'SIP' now has a new effect to prevent related CF upgrades from being locked.<br>
-		 
 		Chinese version:<br>
 		- 增加了第二重生维度<br>
-		- 重生升级'SIP'增加了一个新的效果以防止与其相关的CF升级无法解锁<br><br>
+		- 重生升级'SIP'增加了一个新的效果以防止与其相关的CF升级无法解锁<br>
 
 	<h4><text style='color: #4abd13'>v3.0 Beta 5.1 - Major bug fix</text> 2026/11/22</h4><br>
 		- Fixed a bug that disabled point generation before Rebirth.<br>
-		 
 		Chinese version:<br>
-		- 修复了重生前无法自动获取点数的bug<br><br>
+		- 修复了重生前无法自动获取点数的bug<br>
+
+	<h4><text style='color: #4abd13'>v3.0 Beta 6 - Another Gem</text> 2026/12/12~2026/12/13</h4><br>
+		- Added 5 Rebirth Upgrades. (1 in RU tab, 5 in AC tab)<br>
+		- Added Eternity gem.<br>
+		- Added a mark for each first achievement in the (5x+1) row.<br>
+		- Rebalanced Rebirth Timewall and Gem Point gain formulas.<br>
+		- Endgame: 4 Rebirths + Unlock Rebirth again.<br>
+		Chinese version:<br>
+		- 增加了5个重生升级（1个在重生升级标签页，4个在自动化中心标签页）<br>
+		- 增加了永恒宝石<br>
+		- 对每5行的第一个成就添加了标记<br>
+		- 重平衡重生时间墙与宝石点数的获取公式<br>
+		- 终局: 4次重生 + 再次解锁重生<br>
 	`
 
 let winText = `Congratulations! You have reached the end and beaten this game, but for now...`
@@ -347,7 +358,7 @@ function isEndgame() {
 	//return hasUpgrade('cf',34)
 	//return hasUpgrade('cf',52)
 	//return getBuyableAmount('li',21).gte(1)
-	return hasUpgrade('E',272)&&player.R.reb.gte(3)
+	return hasUpgrade('E',272)&&player.R.reb.gte(4)
 	return false
 	//return player.points.gte(new Decimal("e280000000"))
 }

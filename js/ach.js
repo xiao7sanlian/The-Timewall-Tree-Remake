@@ -59,7 +59,7 @@ addLayer("A", {
     effectDescription(){return ' and there are 121 in total.'},
     achievements: {
         11: {
-     name() {return "Stage 1 - First Point"},
+     name() {return "Row 1 - Stage 1 - First Point"},
      done() {return player.points.gte(1)}, 
      unlocked(){return true},
      onComplete() {player.A.points = player.A.points.add(1)},
@@ -259,12 +259,12 @@ addLayer("A", {
      textStyle: {'color': '#ffe125'},
         },
         61: {
-     name(){return "The Final Trial"},
+     name(){return "Row 6 - The Final Trial"},
      done() {return hasChallenge('MT',14)}, 
      unlocked(){return player.A.points.gte((Math.floor(this.id/10)-2)*5)},
      onComplete() {player.A.points = player.A.points.add(1)},
      tooltip() {return "Complete MT-Challenge 4 once."}, 
-     textStyle: {'color': '#ffe125'},
+     textStyle: {'color': '#ff25d0'},
         },
         62: {
      name(){return "Even More Timewall"},
@@ -459,12 +459,12 @@ addLayer("A", {
      textStyle: {'color': '#ffe125'},
         },
         111: {
-     name(){return "It took about 1 hour"},
+     name(){return "Row 11 - It took about 1 hour"},
      done() {return hasChallenge('I',24)}, 
      unlocked(){return player.A.points.gte((Math.floor(this.id/10)-2)*5)},
      onComplete() {player.A.points = player.A.points.add(1)},
      tooltip() {return "Complete Infinity Challenge 4."}, 
-     textStyle: {'color': '#ffe125'},
+     textStyle: {'color': '#ff25d0'},
         },
         112: {
      name(){return "Another Remarkable Progress"},
@@ -710,8 +710,8 @@ addLayer("A", {
      textStyle: {'color': '#65fffc'},
         },
         161: {
-     name(){a="The End of Timewall Power Buyables"
-        if(options.Chinese) a='时间墙能量可购买的尽头'
+     name(){a="Row 16 - The End of Timewall Power Buyables"
+        if(options.Chinese) a='第16行 - 时间墙能量可购买的尽头'
         return a
      },
      done() {return getBuyableAmount('I',53).gte(5)}, 
@@ -721,7 +721,7 @@ addLayer("A", {
         if(options.Chinese) a='购买5次\'cokecole获取加成\'可购买'
         return a
      }, 
-     textStyle: {'color': '#ffe125'},
+     textStyle: {'color': '#ff25d0'},
         },
         162: {
      name(){a="DeFe1848"
@@ -1052,8 +1052,8 @@ addLayer("A", {
      textStyle: {'color': '#65fffc'},
         },
       211: {
-     name(){a="That's a lot"
-      if(options.Chinese) a='那可不少'
+     name(){a="Row 21 - That's a lot"
+      if(options.Chinese) a='第21行 - 那可不少'
         return a
      },
      done() {return player.li.points.gte(150)}, 
@@ -1063,7 +1063,7 @@ addLayer("A", {
         if(options.Chinese) a='获得150个溜溜点数'
         return a
      }, 
-     textStyle: {'color': '#ffe125'},
+     textStyle: {'color': '#ff25d0'},
         },
       212: {
      name(){a="QqQeInfinity Level 4"

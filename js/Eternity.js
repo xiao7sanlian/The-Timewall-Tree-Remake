@@ -45,6 +45,7 @@ addLayer("E", {
         if(hasUpgrade('cf',41)) mult=mult.times(buyableEffect('cf',12))
 
         if(player.R.reb.gte(1)) mult=mult.times(tmp.R.rebEff[2])
+        mult=mult.times(buyableEffect('R',24)[1])
 
         if(getClickableState('I',43)==1) mult=mult.times(clickableEffect('I',43))
         return mult
@@ -128,8 +129,11 @@ addLayer("E", {
        }
         if (layers[resettingLayer].row == 6) {
     let kept = []
+    if(hasUpgrade('R',14)) kept.push("milestones")
     layerDataReset(this.layer, kept)
     if(hasUpgrade('R',11))player.E.milestones.push(1)
+    if(hasUpgrade('R',14))player.E.milestones.push(0)
+    if(hasUpgrade('R',14))player.E.points=n(10)
        }
     },
     autoPrestige(){return hasMilestone('E',15)&&player.E.ETRauto},
@@ -2266,6 +2270,7 @@ addLayer("E", {
         if(hasUpgrade('E',243)) a=a.times(upgradeEffect('E',243))
 
         if(player.R.reb.gte(1)) a=a.times(tmp.R.rebEff[1])
+        a=a.times(buyableEffect('R',24)[1])
         return a
     },
     EMtip(){a='You have gone Eternity '+format(player.E.etr)+' times.<br/>'
@@ -2338,6 +2343,7 @@ addLayer("E", {
     },
     TEFmult(){a=n(1)
         if(hasUpgrade('E',262)) a=a.times(1.05)
+        a=a.times(buyableEffect('R',24)[0])
         return a
     },
     FreeTG(){a=n(0)
@@ -2402,6 +2408,7 @@ addLayer("df", {
     }},
     color: "#d8ade6",
     requires(){a = new Decimal(27)
+        a=a.div(buyableEffect('R',24)[2])
         if(hasUpgrade('E',131)) a=n(1.79e310)
         return a
     }, // Can be a function that takes requirement increases into account
@@ -2505,8 +2512,9 @@ addLayer("df", {
         e=n(3).pow(tmp.df.effDeF)
         f=n(2).times(tmp.df.effDeF)
         g=[a,b,c,d,e,f]
+        let exp=n(1).times(gridEffect('li',404)).times(buyableEffect('R',24)[3])
         for (let i = 0; i < g.length; i++) {
-            g[i]=g[i].pow(gridEffect('li',404))
+            g[i]=g[i].pow(exp)
         }
         return g
     },
@@ -3180,6 +3188,11 @@ addLayer("li", {
         if(tmp.li.unspentDvP.lt(0)) {confirm("Your Divinity Power is negative! You will be forced to do an Eternity reset to reset it!")
             resetDvp()
         }
+        if(hasUpgrade('R',23)){
+        if(player.li.DB1auto&&layers.T.buyables[11].canAfford()) layers.T.buyables[11].buy()
+        if(player.li.DB2auto&&layers.T.buyables[12].canAfford()) layers.T.buyables[12].buy()
+        if(player.li.DB3auto&&layers.T.buyables[13].canAfford()) layers.T.buyables[13].buy()
+        }
     },
     autoPrestige() {a = false
         return a
@@ -3193,7 +3206,7 @@ addLayer("li", {
     tabFormat: {
     "Dilation": {
         content: [ "main-display","prestige-button","resource-display",
-            ["clickables",[1]],["display-text", () => tmp.li.dptext],['buyables',[1]],["upgrades",[1,2,3]],
+            ["clickables",[1]],["display-text", () => tmp.li.dptext],['buyables',[1]],["upgrades",[1,2,3]],['milestones',[101]]
         ],
         unlocked() {return hasUpgrade('cf',52)},
     },
@@ -3205,7 +3218,7 @@ addLayer("li", {
     },
     "DvP Milestones": {
         content: [ "main-display","prestige-button","resource-display",
-            ["clickables",[1]],'milestones',
+            ["clickables",[1]],['milestones',[0,1,2,3,4,5,6]],
         ],
         unlocked() {return hasUpgrade('li',31)},
     },
@@ -3300,6 +3313,19 @@ addLayer("li", {
             },
             done() { return getBuyableAmount('li',21).gte(9)},
             unlocked(){return hasMilestone('li',5)},
+        },
+        101: {
+            requirementDescription() {a="Purchase 'ADB' upgrade"
+                if(options.Chinese) a='购买“ADB”升级'
+                return a
+            },
+            effectDescription() {a="Unlock Dilation buyable autobuyers."
+                if(options.Chinese) a="解锁膨胀可购买自动购买器"
+                return a
+            },
+            toggles:[["li", "DB1auto"],["li", "DB2auto"],["li", "DB3auto"],],
+            done() { return hasUpgrade('R',23)},
+            unlocked(){return hasUpgrade('R',23)},
         },
     },
     upgrades: {
@@ -3421,7 +3447,10 @@ addLayer("li", {
                 if(options.Chinese) a='基于时间墙能量提升时间碎片生产器基础效果'
                 return a
             },
-            cost: new Decimal(3e9),
+            cost() {a=new Decimal(3e9)
+                if(hasUpgrade('R',32)) a=n(0)
+                return a
+            },
             unlocked() {return hasUpgrade('cf',52)},
             effect() {a=player.I.tpower.add(1).pow(0.1)
                 if(a.gte('1e500')) a=a.pow(0.5).times(1e250)
@@ -3430,7 +3459,7 @@ addLayer("li", {
             effectDisplay() { return format(upgradeEffect(this.layer, this.id))+'x'},
             canAfford() {return true},
             tooltip(){
-                t=this.cost.sub(player.li.dilpoint).div(tmp.li.effect)
+                t=this.cost().sub(player.li.dilpoint).div(tmp.li.effect)
                 if(tmp.li.effect.eq(0)||hasUpgrade(this.layer,this.id)||t.lte(0)) return ''
                 a='Time remaining: '
                 if(options.Chinese) a='预计所需时间：'
@@ -3447,11 +3476,14 @@ addLayer("li", {
                 if(options.Chinese) a='当购买升级E19-2后，你将能购买永恒升级第7~10行的所有升级'
                 return a
             },
-            cost: new Decimal(5e10),
+            cost() {a=new Decimal(5e10)
+                if(hasUpgrade('R',32)) a=n(0)
+                return a
+            },
             unlocked() {return hasUpgrade('cf',52)},
             canAfford() {return true},
             tooltip(){
-                t=this.cost.sub(player.li.dilpoint).div(tmp.li.effect)
+                t=this.cost().sub(player.li.dilpoint).div(tmp.li.effect)
                 if(tmp.li.effect.eq(0)||hasUpgrade(this.layer,this.id)||t.lte(0)) return ''
                 a='Time remaining: '
                 if(options.Chinese) a='预计所需时间：'
@@ -3468,11 +3500,14 @@ addLayer("li", {
                 if(options.Chinese) a='移除升级E13-1与E13-3的副作用（你仍然不能在购买E13-1的情况下获得DeFe308）'
                 return a
             },
-            cost: new Decimal(1e11),
+            cost() {a=new Decimal(1e11)
+                if(hasUpgrade('R',32)) a=n(0)
+                return a
+            },
             unlocked() {return hasUpgrade('cf',52)},
             canAfford() {return true},
             tooltip(){
-                t=this.cost.sub(player.li.dilpoint).div(tmp.li.effect)
+                t=this.cost().sub(player.li.dilpoint).div(tmp.li.effect)
                 if(tmp.li.effect.eq(0)||hasUpgrade(this.layer,this.id)||t.lte(0)) return ''
                 a='Time remaining: '
                 if(options.Chinese) a='预计所需时间：'
@@ -3489,7 +3524,10 @@ addLayer("li", {
                 if(options.Chinese) a='基于最高溜溜点数获得免费的升级点数'
                 return a
             },
-            cost: new Decimal(5e12),
+            cost() {a=new Decimal(5e12)
+                if(hasUpgrade('R',32)) a=n(0)
+                return a
+            },
             unlocked() {return hasUpgrade('cf',52)},
             effect() {a=player.li.best.pow(0.5)
                 if(a.eq(0)) a=player.li.points.pow(0.5)
@@ -3498,7 +3536,7 @@ addLayer("li", {
             effectDisplay() { return '+'+format(upgradeEffect(this.layer, this.id))},
             canAfford() {return true},
             tooltip(){
-                t=this.cost.sub(player.li.dilpoint).div(tmp.li.effect)
+                t=this.cost().sub(player.li.dilpoint).div(tmp.li.effect)
                 if(tmp.li.effect.eq(0)||hasUpgrade(this.layer,this.id)||t.lte(0)) return ''
                 a='Time remaining: '
                 if(options.Chinese) a='预计所需时间：'
@@ -3588,10 +3626,15 @@ addLayer("li", {
                 a=n(10).sub(x)
                     return a
             },
-            display() { a="Improve DP effect formula, but reset Dilation Point<br/>Currently: (log<sub>"+format(this.effect(),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
+            a(){let a=', but reset Dilation Points'
+                if(options.Chinese) a='，但是重置膨胀点数'
+                if(hasUpgrade('R',41)) a=''
+                return a
+            },
+            display() { let a="Improve DP effect formula"+this.a()+"<br/>Currently: (log<sub>"+format(this.effect(),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
                 if(getBuyableAmount(this.layer,this.id).lt(8)) a=a+'<br>Next level: (log<sub>'+format(this.effect().sub(1),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
                 a=a+"<br/>Cost: "+format(this.cost())+' Dilation Points'
-                if(options.Chinese) {a="改进膨胀点数效果公式，但是重置膨胀点数<br/>当前: (log<sub>"+format(this.effect(),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
+                if(options.Chinese) {a="改进膨胀点数效果公式"+this.a()+"<br/>当前: (log<sub>"+format(this.effect(),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
                 if(getBuyableAmount(this.layer,this.id).lt(8)) a=a+'<br>下一级: (log<sub>'+format(this.effect().sub(1),0)+'</sub>(DP+1)+1)<sup>0.5</sup>'
                 a=a+"<br/>花费: "+format(this.cost())+' 膨胀点数'}
             return a},
@@ -3609,7 +3652,7 @@ addLayer("li", {
                 return a
             },
             buy() {
-                player.li.dilpoint = n(0)
+                if(!hasUpgrade('R',41)) player.li.dilpoint = n(0)
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             buyMax() {

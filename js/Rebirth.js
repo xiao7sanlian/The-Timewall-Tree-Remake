@@ -45,16 +45,16 @@ addLayer("R", {
         if(tmp.R.getResetGain.lt(1)) a=a+'<br>你需要1.80e308永恒点数且购买E27-2以进行重置'}
         return a
      },
-    getResetGain(){a=n(10).pow(player.E.points.max(1).log(2).div(32).sub(32)).times(n(10).pow(player.cf.points.max(1).log(10).div(100).sub(8)))
+    getResetGain(){a=n(4).pow(player.E.points.max(1).log(2).div(32).sub(32)).times(n(10).pow(player.cf.points.max(1).log(10).div(100).sub(8)))
 
         a=a.floor()
 
         if(player.E.points.lt(n(2).pow(1024))||player.cf.points.lt('1e800'))a=n(0)
         return a
     },
-    getResetGP(){b=player.E.points.pow(1/1024).div(2)
-        c=player.E.etr.pow(1/5).div(10).max(1)
-        d=player.li.points.div(1e6).pow(1/10).div(10).max(1)
+    getResetGP(){b=player.E.points.pow(1/64).div(65536).max(1)
+        c=player.E.etr.pow(1/3).div(100).max(1)
+        d=player.li.points.div(1e11).pow(1/5).div(10).max(1)
         a=b.times(c).times(d)
         a=a.floor()
         return a
@@ -93,7 +93,7 @@ addLayer("R", {
     unlocked(){return true},
     },
     "Automation Center": {
-        content: [ "main-display","prestige-button","resource-display",["display-text", () => tmp.R.rebTip],["upgrades",[1,2,3]],
+        content: [ "main-display","prestige-button","resource-display",["display-text", () => tmp.R.rebTip],["upgrades",[1,2,3,4]],
     ],
     unlocked(){return true},
     },
@@ -101,6 +101,8 @@ addLayer("R", {
     doReset(resettingLayer) {
         if (layers[resettingLayer].row > 5) {
             player.R.rPower = n(1)
+            player.R.rd1 = getBuyableAmount('R',11)
+            player.R.rd2 = getBuyableAmount('R',12)
             if(getClickableState('R',12)==1) player.R.gemassign=[n(0),n(0),n(0),n(0),n(0),n(0)]
        }
     },
@@ -165,6 +167,22 @@ addLayer("R", {
             currencyDisplayName: 'Rebirth Shard',
             currencyInternalName: 'shard',
         },
+        14: {
+            title: "SEP",
+            description() {a="Start every reset with 10 Eternity Points and keep Timeshard Generator unlocked."
+                if(options.Chinese) a='每次重置后保留10永恒点数并自动解锁时间碎片生成器'
+                return a
+            },
+            cost: new Decimal(1),
+            unlocked() {return true},
+            canAfford() {return checkAroundUpg(this.layer,this.id)},
+            onPurchase(){player.E.etr=player.E.etr.max(10)
+                player.E.milestones.push(1)
+            },
+            currencyLocation() {return player.R},
+            currencyDisplayName: 'Rebirth Shard',
+            currencyInternalName: 'shard',
+        },
         21: {
             title: "EU1",
             description() {a="The first 3 Eternity Upgrades that cost EP no longer cost anything."
@@ -191,10 +209,49 @@ addLayer("R", {
             currencyDisplayName: 'Rebirth Shard',
             currencyInternalName: 'shard',
         },
+        23: {
+            title: "ADB",
+            description() {a="Unlock Dilation buyable autobuyers."
+                if(options.Chinese) a='解锁膨胀可购买自动购买器'
+                return a
+            },
+            cost: new Decimal(1),
+            unlocked() {return true},
+            canAfford() {return checkAroundUpg(this.layer,this.id)},
+            currencyLocation() {return player.R},
+            currencyDisplayName: 'Rebirth Shard',
+            currencyInternalName: 'shard',
+        },
         31: {
             title: "DU1",
             description() {a="The first row of Dilation Upgrades no longer cost anything."
                 if(options.Chinese) a='第一行膨胀升级不再花费任何东西'
+                return a
+            },
+            cost: new Decimal(1),
+            unlocked() {return true},
+            canAfford() {return checkAroundUpg(this.layer,this.id)},
+            currencyLocation() {return player.R},
+            currencyDisplayName: 'Rebirth Shard',
+            currencyInternalName: 'shard',
+        },
+        32: {
+            title: "DU2",
+            description() {a="The second row of Dilation Upgrades no longer cost anything."
+                if(options.Chinese) a='第二行膨胀升级不再花费任何东西'
+                return a
+            },
+            cost: new Decimal(1),
+            unlocked() {return true},
+            canAfford() {return checkAroundUpg(this.layer,this.id)},
+            currencyLocation() {return player.R},
+            currencyDisplayName: 'Rebirth Shard',
+            currencyInternalName: 'shard',
+        },
+        41: {
+            title: "DNR",
+            description() {a="The second Dilation buyable no longer resets your Dilation Points."
+                if(options.Chinese) a='第二个膨胀可购买不再重置膨胀点数'
                 return a
             },
             cost: new Decimal(1),
@@ -242,6 +299,17 @@ addLayer("R", {
             unlocked() {return true},
             canAfford(){return hasAchievement('R',13)},
         },
+        114: {
+            title: "Start Pack",
+            description() {a="Start with 100 Eternities (also worked in this Rebirth)."
+                if(options.Chinese) a='每次重生后保留100永恒点数（也适用于本次重生）'
+                return a
+            },
+            onPurchase(){player.E.etr=player.E.etr.max(100)},
+            cost: new Decimal(5),
+            unlocked() {return true},
+            canAfford(){return hasAchievement('R',14)},
+        },
     },
     achievements: {
         11: {
@@ -274,6 +342,17 @@ addLayer("R", {
      onComplete() {},
      tooltip() {a="Reach "+format(player.E.points)+"/"+format(n(2).pow(1024))+" Eternity Points with at least 3 Timewall Gems assigned."
         if(options.Chinese) a="在至少分配3个时间墙宝石时达到"+format(player.E.points)+"/"+format(n(2).pow(1024))+"永恒点数"
+        return a
+     }, 
+     textStyle: {'color': '#4bd123'},
+        },
+        14: {
+     name() {return "Start Pack"},
+     done() {return player.I.points.gte('1e400')&&player.E.etr.lt(1)}, 
+     unlocked(){return true},
+     onComplete() {},
+     tooltip() {a="Reach "+format(player.I.points)+"/"+format('e400')+" Infinity Points in your first Eternity."
+        if(options.Chinese) a="在第一次永恒中达到"+format(player.I.points)+"/"+format('e400')+"无限点数"
         return a
      }, 
      textStyle: {'color': '#4bd123'},
@@ -496,6 +575,46 @@ addLayer("R", {
                 return a
             },
         },
+        24: {
+            title(){text = 'Eternity Gem'
+                    if(options.Chinese) text='永恒宝石'
+                text=text+'('+format(getBuyableAmount(this.layer, this.id))+' x '
+                text=text+format(tmp.R.gemPower)+' = '+format(getBuyableAmount(this.layer, this.id).times(tmp.R.gemPower))
+                text=text+')'
+                return text
+            },
+            cost(x) { a= new Decimal(1)
+                    return a
+            },
+            effect(x) {f=x.times(tmp.R.rpEff).times(0.01)
+                a=n(tmp.R.Egembasiceff[0]).times(player.R.gemassign[3]).add(1)
+                b=n(tmp.R.Egembasiceff[1]).pow(player.R.gemassign[3])
+                d=n(tmp.R.Egembasiceff[3]).times(player.R.gemassign[3]).add(1)
+                c=n(tmp.R.Egembasiceff[2]).pow(player.R.gemassign[3])
+                return [a,b,c,d]
+            },
+            display() {a= "Timeshard Exponent Factory effect x (1+"+format(tmp.R.Egembasiceff[0],4)+'x'+format(player.R.gemassign[3],0)+')='+format(this.effect()[0],4)
+                a=a+"<br>Eternity Point and Eternity gain x "+format(tmp.R.Egembasiceff[1])+'^'+format(player.R.gemassign[3],0)+'='+format(this.effect()[1])
+                a=a+"<br>DeFe308 requirement / "+format(tmp.R.Egembasiceff[2])+'^'+format(player.R.gemassign[3],0)+'='+format(this.effect()[2])
+                a=a+"<br>DeFe308 effect ^ (1+"+format(tmp.R.Egembasiceff[3],4)+'x'+format(player.R.gemassign[3],0)+')='+format(this.effect()[3],4)
+            if(options.Chinese) {a= "时间碎片指数因子效果 x (1+"+format(tmp.R.Egembasiceff[0],4)+'x'+format(player.R.gemassign[3],0)+')='+format(this.effect()[0],4)
+                a=a+"<br>永恒点数与永恒次数获取 x "+format(tmp.R.Egembasiceff[1])+'^'+format(player.R.gemassign[3],0)+'='+format(this.effect()[1])
+                a=a+"<br>DeFe308需求 / "+format(tmp.R.Egembasiceff[2])+'^'+format(player.R.gemassign[3],0)+'='+format(this.effect()[2])
+                a=a+"<br>DeFe308效果 (1+"+format(tmp.R.Egembasiceff[3],4)+'x'+format(player.R.gemassign[3],0)+')='+format(this.effect()[3],4)
+            }
+            return a },
+            unlocked() {return player.R.reb.gte(3)},
+            canAfford() { return player.R.gemPoints.gte(this.cost())&&this.unlocked()&&player.R.reb.gte(4) },
+            buy() {
+                player.R.gemPoints = player.R.gemPoints.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            tooltip() {a="Unlocked at 4 Rebirths."
+                if(options.Chinese) a="在4次重生后解锁"
+                if(player.R.reb.gte(4)) a=''
+                return a
+            },
+        },
     },
     milestones:{
     },
@@ -600,6 +719,12 @@ addLayer("R", {
                 b=f.times(10).add(1).log(10).add(1).log(10).times(0.01).add(f.min(1).div(1000))
                 c=f.times(10).add(1).log(10).add(1).log(10).div(20)
                 d=f.times(10).add(1).pow(10)
+        return [a,b,c,d]},
+    Egembasiceff(){f=getBuyableAmount(this.layer,24).times(tmp.R.rpEff).times(0.01)
+                a=f.times(10).add(1).log(10).add(1).log(10).div(25)
+                b=f.times(10).add(1).pow(0.5)
+                c=f.times(10).add(1).log(10).add(1).log(10).add(1)
+                d=f.times(10).add(1).log(10).add(1).log(2).div(30)
         return [a,b,c,d]},
     totalGem(){a=player.R.reb.min(3)
         if(hasUpgrade('R',113)) a=a.add(1)
