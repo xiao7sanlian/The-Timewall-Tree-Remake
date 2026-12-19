@@ -17,7 +17,7 @@ document.title='The Timewall Tree Remake'
 let VERSION = {
 	num: "3.0",
 	name: "Another Gem",
-	beta:'6',
+	beta:'6.1',
 	pre:'',
 }
 
@@ -297,6 +297,11 @@ let changelog = `<h1>Changelog:</h1><br>
 		- 对每5行的第一个成就添加了标记<br>
 		- 重平衡重生时间墙与宝石点数的获取公式<br>
 		- 终局: 4次重生 + 再次解锁重生<br>
+
+	<h4><text style='color: #4abd13'>v3.0 Beta 6.1 - Bug fix 3</text> 2026/12/19</h4><br>
+		- Fixed 2 bugs: Dilation buyables automation has no effect & 'Start Pack' Upgrade has no effect at rebirth.<br>
+		Chinese version:<br>
+		- 修复了膨胀升级自动购买与"Start Pack"升级无效的bug<br>
 	`
 
 let winText = `Congratulations! You have reached the end and beaten this game, but for now...`

@@ -134,6 +134,7 @@ addLayer("E", {
     if(hasUpgrade('R',11))player.E.milestones.push(1)
     if(hasUpgrade('R',14))player.E.milestones.push(0)
     if(hasUpgrade('R',14))player.E.points=n(10)
+    if(hasUpgrade('R',114))player.E.etr=n(100)
        }
     },
     autoPrestige(){return hasMilestone('E',15)&&player.E.ETRauto},
@@ -3189,9 +3190,9 @@ addLayer("li", {
             resetDvp()
         }
         if(hasUpgrade('R',23)){
-        if(player.li.DB1auto&&layers.T.buyables[11].canAfford()) layers.T.buyables[11].buy()
-        if(player.li.DB2auto&&layers.T.buyables[12].canAfford()) layers.T.buyables[12].buy()
-        if(player.li.DB3auto&&layers.T.buyables[13].canAfford()) layers.T.buyables[13].buy()
+        if(player.li.DB1auto&&layers.li.buyables[11].canAfford()) layers.li.buyables[11].buy()
+        if(player.li.DB2auto&&layers.li.buyables[12].canAfford()) layers.li.buyables[12].buy()
+        if(player.li.DB3auto&&layers.li.buyables[13].canAfford()) layers.li.buyables[13].buy()
         }
     },
     autoPrestige() {a = false
@@ -3639,7 +3640,7 @@ addLayer("li", {
                 a=a+"<br/>花费: "+format(this.cost())+' 膨胀点数'}
             return a},
             unlocked() {return hasUpgrade('cf',52)},
-            canAfford() { return player.li.dilpoint.gte(this.cost()) },
+            canAfford() { return player.li.dilpoint.gte(this.cost())&&getBuyableAmount(this.layer,this.id).lt(8) },
             purchaseLimit() {a = n(8)
                     return a
             },
